@@ -1,0 +1,3 @@
+Name: Darrell John | Last Name: Flores | Grade: 95 | Letter Grade: B | Status: PASSED
+Name: Victorino | Last Name: Sablay | Grade: 88 | Letter Grade: C | Status: PASSED
+Name: Norman | Last Name: Mangusin | Grade: 72 | Letter Grade: F | Status: FAILED
