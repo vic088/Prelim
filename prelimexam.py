@@ -1,58 +1,45 @@
-def get_letter_grade(grade):
-    if grade >= 100:
-        return "A"
-    elif grade >= 90:
-        return "B"
-    elif grade >= 80:
-        return "C"
-    elif grade >= 75:
-        return "D"
+def get_price_category(price):
+    if price < 50:
+        return "Budget"
+    elif price <=100:
+        return "Mid-Range"
     else:
-        return "F"
-
-
-def check_pass_or_failed(grade):
-    if grade >= 75:
-        return "PASSED"
+        return "Premium"
+   
+def get_stock_status(quantity):
+    if quantity > 10:
+        return "OK"
     else:
-        return "FAILED"
-
-
-def save_student_record(first_name, last_name, grade, letter_grade, status):
-    with open('C:\\python\\Grades.txt', 'a') as file:
-        file.write(f"Name: {first_name} | Last Name: {last_name} | Grade: {grade} | Letter Grade: {letter_grade} | Status: {status}\n")
+        return "LOW STOCK - Reorder needed"
+   
+def save_product(product_name, price, quantity, category, status):
+    with open("inventory.txt", "a") as file:
+        file.write(f"Product: {product_name} | price: {price} | Quantity: {quantity} | Category: {category} | Status: {status}\n")
 
 
 while True:
-    first_name = input("Enter First Name: ")
-    last_name = input("Enter Last Name: ")
-    grade = int(input("Enter your Grade: "))
+    product_name = input("Enter product name: ")
+    price = float(input("Enter product price (in pesos): "))
+    quantity = int(input("Enter quantity in stock: "))
 
 
-    letter_grade = get_letter_grade(grade)
-    status = check_pass_or_failed(grade)
+    category = get_price_category(price)
+    status = get_stock_status(quantity)
 
 
-    print("\n***** STUDENT GRADE RESULT *****")
-    print(f"Name: {first_name} {last_name}")
-    print(f"Grade: {grade}")
-    print(f"Letter Grade: {letter_grade}")
-    print(f"Status: {status}")
+    print("\nPrice Category: ", category)
+    print("Stock Status: ", status)
 
 
-    save_student_record(first_name, last_name, grade, letter_grade, status)
-    print("Record Saved Successfully!\n")
+    save_product(product_name, price, quantity, category, status)
 
 
-    choice = input("Do you want to add Another Student? (yes/no): ").strip().lower()
+    print("Product saved to inventory!\n")
+
+
+    choice = input("Add another Product? (yes/no): ").strip().lower()
 
 
     if choice == "no":
-        print("All Student Records have been saved. Thank You!")
+        print("Inventory update Complete! Goodbye!")
         break
-    elif choice == "yes":
-        pass
-    else:
-        print("INVALID INPUT TEXT! Please Type yes or no")
-
-

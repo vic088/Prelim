@@ -1,0 +1,3 @@
+Product: Mega Sardine PULA | price: 37.0 | Quantity: 23 | Category: Budget | Status: OK
+Product: Century Tuna Vegetable Oil | price: 87.0 | Quantity: 12 | Category: Mid-Range | Status: OK
+Product: Delimondo Garlic and Chili Corned Beef | price: 201.0 | Quantity: 8 | Category: Premium | Status: LOW STOCK - Reorder needed
